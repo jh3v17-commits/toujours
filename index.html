@@ -1534,11 +1534,11 @@ function seq(t,steps){if(!t||t.classList.contains("go"))return;
 /* 마을지도: 제목 → 밀밭·구름·나비 → 지도 */
 (function(){var f=document.getElementById("fly");if(!f)return;var mb=f.closest(".sband")||document;
  seq(ttl("빵돌가마 마을 지도"),[
-  {els:tx(".t","빵 굽는 마을로").concat(tx(".t","지도의 번호에")),at:0,o:{dy:12,dur:700}},
-  {els:$$(".cloud",mb),at:100,rel:1,o:{dy:-16,dur:900,st:150}},
-  {els:$$(".wf2,.wbase",mb),at:100,rel:1,o:{dy:34,dur:1100}},
-  {els:[f,document.getElementById("trail")],at:500,rel:1,o:{dur:900}},
-  {els:$$("img.bg",mb).filter(function(e){return e.style.top==="1190px";}).concat($$(".tree,.smoke,#hotspots",mb),$$("img.abs",mb).filter(function(e){return e.style.left==="1353px"&&e.style.top==="1591px";})),at:1300,rel:1,o:{dy:18,dur:1200}}]);})();
+  {els:tx(".t","빵 굽는 마을로").concat(tx(".t","지도의 번호에")),at:0,o:{dy:12,dur:450}},
+  {els:$$(".cloud",mb),at:0,o:{dy:-16,dur:550,st:80}},
+  {els:$$(".wf2,.wbase",mb),at:0,o:{dy:34,dur:600}},
+  {els:[f,document.getElementById("trail")],at:350,o:{dur:500}},
+  {els:$$("img.bg",mb).filter(function(e){return e.style.top==="1190px";}).concat($$(".tree,.smoke,#hotspots",mb),$$("img.abs",mb).filter(function(e){return e.style.left==="1353px"&&e.style.top==="1591px";})),at:150,o:{dy:18,dur:550}}]);})();
 
 /* 대표상품: 제목 → 노트북 → 넘겨 보면 문구 */
 (function(){var n=document.getElementById("nbNote");if(!n)return;var mb=n.closest(".sband")||document;var T=ttl("뚜쥬루 대표상품");
@@ -1575,14 +1575,14 @@ function seq(t,steps){if(!t||t.classList.contains("go"))return;
 (function(){var l=document.getElementById("storeList");if(!l)return;var mb=l.closest(".sband")||document;
  var ph=$$(".sphoto",mb).concat([document.getElementById("stFrame")],[document.getElementById("storeCap")],$$("img.tape",mb).filter(function(e){return parseFloat(e.style.top)>4500;}));
  seq(ttl("천안에만 있는 네 곳"),[
-  {els:[l],at:0,rel:1,o:{dx:-34,dur:900}},
-  {els:ph,at:350,rel:1,o:{dx:34,dur:900}}]);})();
+  {els:[l],at:0,o:{dx:-34,dur:500}},
+  {els:ph,at:150,o:{dx:34,dur:500}}]);})();
 
 /* 인스타그램: 제목 → 사진 → 화살표(지글지글) → 더보기 */
 (function(){var v=document.getElementById("igV");if(!v)return;
  seq(ttl("뚜쥬루의 소소한 일상"),[
-  {els:[document.getElementById("igEy"),document.getElementById("igSub")],at:-200,rel:1,o:{dy:8,dur:600}},
-  {els:[v],at:100,rel:1,o:{dy:28,dur:1000}}]);})();
+  {els:[document.getElementById("igEy"),document.getElementById("igSub")],at:0,o:{dy:8,dur:400}},
+  {els:[v],at:100,o:{dy:28,dur:550}}]);})();
 })();</script><style>#pdv{position:fixed;inset:0;z-index:99999;background:#f4ecdc;display:none;overflow:auto;color:#1e1a18}#pdv.on{display:block}#pdv .pb{position:sticky;top:0;padding:18px 28px;background:#f4ecdc;border:0;border-bottom:1.5px solid #1e1a18;font-size:18px;cursor:pointer;width:100%;text-align:left;font-family:inherit;color:#1e1a18}#pdv .pw{max-width:980px;margin:0 auto;padding:48px 28px;display:flex;gap:56px;align-items:center;flex-wrap:wrap}#pdv .pi{flex:1 1 380px;display:flex;justify-content:center}#pdv .pi img{max-width:100%;max-height:420px}#pdv .pt{flex:1 1 360px}#pdv .no{font-size:15px;color:#777}#pdv h2{font-size:34px;margin:6px 0}#pdv .en{color:#888;font-size:17px}#pdv .pd{font-size:18px;line-height:1.6;margin:18px 0}#pdv .pr{font-size:30px;color:#e24a2c}#pdv .pn{max-width:980px;margin:0 auto;padding:0 28px 80px;color:#999;font-size:16px;text-align:center}#pdv .pn div{border:1.5px dashed #bbb;padding:70px 0}#nbTop .mi:not(.mlast) .mph,#nbTop .mi:not(.mlast) .mn{cursor:pointer}#nbTop .mi:not(.mlast) .mn{transition:color .15s}#nbTop .mi:not(.mlast):has(.mph:hover) .mn,#nbTop .mi:not(.mlast):has(.mn:hover) .mn{color:#8f8a84!important}</style>
 <div id="pdv" role="dialog" aria-modal="true"><button class="pb" type="button">‹ 뒤로가기</button><div class="pw"><div class="pi"><img alt=""></div><div class="pt"><div class="no"></div><h2></h2><div class="en"></div><div class="pd"></div><div class="pr"></div></div></div><div class="pn"><div>상세 페이지 준비 중</div></div></div>
 <script>(function(){var v=document.getElementById("pdv");if(!v)return;function q(s){return v.querySelector(s);}function cl(){v.classList.remove("on");document.body.style.overflow="";}
@@ -2338,10 +2338,10 @@ async function run(){await wait(3500);document.body.appendChild(box);document.he
   window.__gm='b';W.style.willChange='';}
  log('끝. 이 화면을 캡처해서 보내 주세요.');}
 if(document.readyState==='complete')run();else addEventListener('load',run);})();</script>
-<style>/* 대표상품: 밑줄·빨간 표시 그려지는 시간만 짧게 */
+<style>/* 대표상품·마을 지도·네 곳·인스타: 밑줄·빨간 표시 그려지는 시간만 짧게 */
 .rx-uline{--d:.1s!important}.rx-circ{--d:.25s!important}.rx-heart{--d:.45s!important}.rx-check{--d:.6s!important}
 .rx-uline.on,.rx-heart.on{animation-duration:.4s}.rx-circ.on{animation-duration:.5s}.rx-check.on{animation-duration:.25s}#rCap.pre.on{animation-duration:.6s}
-.sband[data-si="2"] .ttl.go .ulw,.sband[data-si="2"] .ttl.go .ulw>.ul{animation-duration:.9s!important;animation-delay:.05s!important}
+.sband:is([data-si="1"],[data-si="2"],[data-si="4"],[data-si="5"]) .ttl.go .ulw,.sband:is([data-si="1"],[data-si="2"],[data-si="4"],[data-si="5"]) .ttl.go .ulw>.ul{animation-duration:.9s!important;animation-delay:.05s!important}
 </style>
 <!-- ===================== 모바일 화면 (html.mob, 폭 900px 이하) ===================== -->
 <style>
