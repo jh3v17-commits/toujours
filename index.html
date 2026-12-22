@@ -741,7 +741,7 @@ body.pst.inS3 #hint.keep{opacity:1!important;pointer-events:auto!important}
     var n = grp.length, q = grp.indexOf(d), st = 110, hold = 900, T = n * st * 2 + hold + 700;
     var a = (q * st) / T, e = (n * st + hold + q * st) / T, f = 120 / T;
     b._a = b.animate([{opacity:0, transform:'scale(.3)', offset:0}, {opacity:0, transform:'scale(.3)', offset:a}, {opacity:1, transform:'scale(1.15)', offset:a + f * .6}, {opacity:1, transform:'scale(1)', offset:a + f}, {opacity:1, transform:'scale(1)', offset:e}, {opacity:0, transform:'scale(.3)', offset:Math.min(1, e + f)}, {opacity:0, transform:'scale(.3)', offset:1}], {duration:T, iterations:Infinity, delay:100, easing:'linear'}) ;
-    if (once) { b._once = 1; b._a.cancel(); b._a = b.animate([{opacity:0, transform:'scale(.3)'}, {opacity:1, transform:'scale(1.15)', offset:.6}, {opacity:1, transform:'scale(1)'}], {duration:160, delay:(base || 40) + q * 45, fill:'both', easing:'ease-out'}); }
+    if (once) { b._once = 1; b._a.cancel(); b._a = b.animate([{opacity:0, transform:'scale(.3)'}, {opacity:1, transform:'scale(1.15)', offset:.6}, {opacity:1, transform:'scale(1)'}], {duration:160, delay:(base || 40) + q * 20, fill:'both', easing:'ease-out'}); }
   }
   var st4 = 0, D4 = 0, stHold = 0, stShown = {};
   function stShow(q){ [].forEach.call(document.querySelectorAll('.stt' + q), function(t){ t.classList.add('on'); }); [].forEach.call(document.querySelectorAll('.numcov[data-k="' + q + '"]'), function(c){ c.classList.add('off'); }); document.getElementById('stz' + q).classList.add('on'); document.getElementById('stg' + q).classList.add('on'); }
@@ -753,18 +753,18 @@ body.pst.inS3 #hint.keep{opacity:1!important;pointer-events:auto!important}
   }
   var stAuto = 0;
   function stApply(){
-    clearTimeout(stAuto); if (stStep >= 1 && stStep < 4 && !stAll && !reduce) stAuto = setTimeout(function(){ if (stStep >= 1 && stStep < 4 && !stAll) { stStep++; stApply(); } }, 3000);
-    for (var q = 1; q <= 3; q++) if (stStep >= q && !stShown[q]) { stShown[q] = 1; var dl = q == 1 ? 450 : 40 + document.querySelectorAll('.sdot[data-g="' + (q - 1) + '"]').length * 45 + 160; (function(k){ setTimeout(function(){ stShow(k); }, reduce ? 0 : dl); })(q); }
-    if (stStep >= 4 && !st4) { st4 = 1; D4 = reduce ? 0 : 40 + document.querySelectorAll('.sdot[data-g="3"]').length * 45 + 160; }
+    clearTimeout(stAuto); if (stStep >= 1 && stStep < 4 && !stAll && !reduce) stAuto = setTimeout(function(){ if (stStep >= 1 && stStep < 4 && !stAll) { stStep++; stApply(); } }, 260);
+    for (var q = 1; q <= 3; q++) if (stStep >= q && !stShown[q]) { stShown[q] = 1; var dl = q == 1 ? 60 : 40 + document.querySelectorAll('.sdot[data-g="' + (q - 1) + '"]').length * 20 + 60; (function(k){ setTimeout(function(){ stShow(k); }, reduce ? 0 : dl); })(q); }
+    if (stStep >= 4 && !st4) { st4 = 1; D4 = reduce ? 0 : 40 + document.querySelectorAll('.sdot[data-g="3"]').length * 20 + 60; }
     [].forEach.call(document.querySelectorAll('.sdot'), function(d){ var s = +d.dataset.s, g = d.dataset.g;
-      if (stStep >= s && !d.classList.contains('on')) { d.classList.add('on'); if (g != '0') stDotRun(d, true, g == '4' ? D4 + 450 : 40); }
+      if (stStep >= s && !d.classList.contains('on')) { d.classList.add('on'); if (g != '0') stDotRun(d, true, g == '4' ? D4 + 250 : 40); }
       else if (d.classList.contains('on') && stStep > s) stDotStop(d); });
-    if (st4 == 1) { st4 = 2; stHold = Date.now() + D4 + 700; setTimeout(function(){ stShow(4); }, D4); }
+    if (st4 == 1) { st4 = 2; stHold = Date.now() + D4 + 300; setTimeout(function(){ stShow(4); }, D4); }
   }
   function stReveal(){ [].forEach.call(document.querySelectorAll('.swipe'), function(w){ w.classList.add('off'); }); stAll = true; stStep = 5; document.getElementById('stTitle').classList.add('on'); document.getElementById('chefZig').classList.add('on'); document.getElementById('chefLines').classList.add('on'); stApply(); }
   var stT0 = Date.now() + 1000;
   function stWatch(){ if (stAll) return; var y = window.scrollY, vh = window.innerHeight; if (tops[3] == null || !tops[3] || !root.clientWidth || !vh || Date.now() < stT0) return;
-    if (y > tops[3] - 24) { [].forEach.call(document.querySelectorAll('.swipe'), function(w){ w.classList.add('off'); }); document.getElementById('stIntro').classList.add('off'); if (!window._stT) window._stT = setTimeout(function(){ document.getElementById('stTitle').classList.add('on'); }, reduce ? 0 : 900); if (!window._st1) window._st1 = setTimeout(function(){ if (stStep < 1 && !stAll) { stStep = 1; stApply(); } }, reduce ? 0 : 1900); if (!window._stM) window._stM = setTimeout(function(){ var im = document.querySelector('#chefZig image'); if (im) im.removeAttribute('mask'); }, reduce ? 0 : 1480); document.getElementById('chefZig').classList.add('on'); document.getElementById('chefLines').classList.add('on'); }
+    if (y > tops[3] - 24) { [].forEach.call(document.querySelectorAll('.swipe'), function(w){ w.classList.add('off'); }); document.getElementById('stIntro').classList.add('off'); if (!window._stT) window._stT = setTimeout(function(){ document.getElementById('stTitle').classList.add('on'); }, reduce ? 0 : 250); if (!window._st1) window._st1 = setTimeout(function(){ if (stStep < 1 && !stAll) { stStep = 1; stApply(); } }, reduce ? 0 : 350); if (!window._stM) window._stM = setTimeout(function(){ var im = document.querySelector('#chefZig image'); if (im) im.removeAttribute('mask'); }, reduce ? 0 : 1480); document.getElementById('chefZig').classList.add('on'); document.getElementById('chefLines').classList.add('on'); }
     if (y > tops[3] + 30 || root.clientWidth / vh < 1 || reduce) stReveal(); }
   window.addEventListener('scroll', stWatch, {passive: true}); window.addEventListener('touchstart', stReveal, {passive: true, once: true}); setTimeout(stWatch, 1100);
   function jump(dir){
@@ -2234,7 +2234,7 @@ function zig(sv){if(sv.__zg)return;var img=sv.querySelector('image');if(!img)ret
  function play(){if(sv.__pl)return;sv.__pl=1;if(reduce||!ps.length){fin();return;}
   var cv=document.createElement('canvas'),k=Math.min(2,Math.max(.6,(window.devicePixelRatio||1)*((sv.getBoundingClientRect().width||W)/W)));cv.width=Math.round(W*k);cv.height=Math.round(H*k);cv.className='abs zigc';cv.style.cssText='left:'+sv.style.left+';top:'+sv.style.top+';width:'+sv.style.width+';height:'+sv.style.height;sv.parentNode.insertBefore(cv,sv.nextSibling);sv.__cv=cv;
   var g=cv.getContext('2d'),t0=0;
-  function frame(now){if(!t0)t0=now;var t=now-t0;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,cv.width,cv.height);g.setTransform(k,0,0,k,-vb.x*k,-vb.y*k);g.strokeStyle='#fff';g.lineCap='round';
+  function frame(now){if(!t0)t0=now;var t=(now-t0)*(document.documentElement.classList.contains('mob')?1:2);g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,cv.width,cv.height);g.setTransform(k,0,0,k,-vb.x*k,-vb.y*k);g.strokeStyle='#fff';g.lineCap='round';
    for(var i=0;i<ps.length;i++){var p=ps[i],q=(t-p.dl)/p.du;if(q<=0)continue;q=q>=1?1:p.e(q);g.lineWidth=p.w;g.setLineDash(q>=1?[]:[p.L*q,p.L+p.w+4]);g.beginPath();g.moveTo(p.n[0],p.n[1]);g.quadraticCurveTo(p.n[2],p.n[3],p.n[4],p.n[5]);g.stroke();}
    g.setLineDash([]);g.globalCompositeOperation='source-in';try{g.drawImage(im,vb.x,vb.y,W,H);}catch(x){fin();return;}
    if(t<total+40)RAF(frame);else fin();}
@@ -2342,6 +2342,13 @@ if(document.readyState==='complete')run();else addEventListener('load',run);})()
 .rx-uline{--d:.1s!important}.rx-circ{--d:.25s!important}.rx-heart{--d:.45s!important}.rx-check{--d:.6s!important}
 .rx-uline.on,.rx-heart.on{animation-duration:.4s}.rx-circ.on{animation-duration:.5s}.rx-check.on{animation-duration:.25s}#rCap.pre.on{animation-duration:.6s}
 .sband:is([data-si="1"],[data-si="2"],[data-si="4"],[data-si="5"]) .ttl.go .ulw,.sband:is([data-si="1"],[data-si="2"],[data-si="4"],[data-si="5"]) .ttl.go .ulw>.ul{animation-duration:.9s!important;animation-delay:.05s!important}
+</style>
+<style>/* 천안의 명품과자점: 같은 움직임, 시간만 짧게 (PC 화면만) */
+html:not(.mob) #chefLines{transition:opacity .4s ease .5s}
+html:not(.mob) .numcov{transition:opacity .3s ease .1s}
+html:not(.mob) .stt{transition-duration:.35s}html:not(.mob) .stt.on.d1{transition-delay:.15s}html:not(.mob) .stt.on.d2{transition-delay:.25s}
+html:not(.mob) .stg{transition:opacity .35s ease .3s}
+html:not(.mob) #stIntro.off~.swipe,html:not(.mob) .swipe.off{animation-duration:calc(var(--t)*.5);animation-delay:calc(var(--d)*.5)}
 </style>
 <!-- ===================== 모바일 화면 (html.mob, 폭 900px 이하) ===================== -->
 <style>
