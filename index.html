@@ -1554,21 +1554,22 @@ function seq(t,steps){if(!t||t.classList.contains("go"))return;
   var gone=false;function uncover(){if(gone)return;gone=true;
    var mk=$$(".rx").concat([document.getElementById("rCap")]).filter(Boolean);mk.forEach(function(m){m.classList.remove("on");});void CV.offsetWidth;mk.forEach(function(m){m.classList.add("on");});
    var done=function(){if(CV.parentNode)CV.parentNode.removeChild(CV);};
-   try{var an=CV.animate([{opacity:1},{opacity:0}],{duration:900,easing:"cubic-bezier(.2,.7,.2,1)",fill:"forwards"});an.onfinish=done;}catch(x){done();}
-   setTimeout(done,1300);}
+   try{var an=CV.animate([{opacity:1},{opacity:0}],{duration:450,easing:"cubic-bezier(.2,.7,.2,1)",fill:"forwards"});an.onfinish=done;}catch(x){done();}
+   setTimeout(done,700);}
   seq(T,[
-   {els:jit,at:250,o:{dy:12,dur:700}},
-   {els:[],at:150,rel:1,fn:uncover},
-   {els:[n],at:1400,rel:1,o:{dx:-22,dur:800}}]);
+   {els:jit,at:0,o:{dy:12,dur:450}},
+   {els:[],at:0,fn:uncover},
+   {els:[n],at:450,o:{dx:-22,dur:450}}]);
   return;}
  /* 종이(노트)가 먼저 나오고, 그 위의 글씨·사진 위 그림·테이프·뒤 종이는 한 박자 뒤에 나옴 */
  var late=$$("#rCap,#rNo,#rName,#rSub,#rK0,#rV0,#rK1,#rV1,#rK2,#rV2,#rIL,#rI0,#rI1,#rPL,#rN0,#rM0,#rN1,#rM1,#rN2,#rM2,#rBtn,#rBtnT,#turtleWrap,#doodleB,#doodleC,#doodleD",W).concat($$("img.tape",W));
+ /* 빨리 넘겨 보는 사람도 볼 수 있게, 제목을 기다리지 않고 도착하자마자 시작 */
  seq(T,[
-  {els:jit,at:250,o:{dy:12,dur:700}},
-  {els:[W].concat($$(".jgl",mb).filter(function(e){return parseFloat(e.style.top)>=2400;})),at:150,rel:1,o:{dur:900},
+  {els:jit,at:0,o:{dy:12,dur:450}},
+  {els:[W].concat($$(".jgl",mb).filter(function(e){return parseFloat(e.style.top)>=2400;})),at:0,o:{dur:450},
    fn:function(){if(OV)OV.remove();}},
-  {els:[SH].concat(late),at:650,rel:1,o:{dur:700}},
-  {els:[n],at:1400,rel:1,o:{dx:-22,dur:800}}]);})();
+  {els:[SH].concat(late),at:150,o:{dur:400}},
+  {els:[n],at:450,o:{dx:-22,dur:450}}]);})();
 
 /* 천안에만 있는 네 곳: 제목 → 매장 목록 / 오른쪽 사진(살짝 지글지글) */
 (function(){var l=document.getElementById("storeList");if(!l)return;var mb=l.closest(".sband")||document;
@@ -2337,6 +2338,11 @@ async function run(){await wait(3500);document.body.appendChild(box);document.he
   window.__gm='b';W.style.willChange='';}
  log('끝. 이 화면을 캡처해서 보내 주세요.');}
 if(document.readyState==='complete')run();else addEventListener('load',run);})();</script>
+<style>/* 대표상품: 밑줄·빨간 표시 그려지는 시간만 짧게 */
+.rx-uline{--d:.1s!important}.rx-circ{--d:.25s!important}.rx-heart{--d:.45s!important}.rx-check{--d:.6s!important}
+.rx-uline.on,.rx-heart.on{animation-duration:.4s}.rx-circ.on{animation-duration:.5s}.rx-check.on{animation-duration:.25s}#rCap.pre.on{animation-duration:.6s}
+.sband[data-si="2"] .ttl.go .ulw,.sband[data-si="2"] .ttl.go .ulw>.ul{animation-duration:.9s!important;animation-delay:.05s!important}
+</style>
 <!-- ===================== 모바일 화면 (html.mob, 폭 900px 이하) ===================== -->
 <style>
 #mob{display:none}
